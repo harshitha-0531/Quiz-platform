@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAGIC QUIZ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="quiz-style.css">
+</head>
+<body>
+    <div class="quiz-intro" id="quiz-intro">
+        <div class="intro-card">
+            <h1>Welcome to the Quiz!</h1>
+            <p>Test your knowledge with these 10 questions.</p>
+            <ul class="quiz-info">
+                <li>✔️ 10 multiple-choice questions</li>
+                <li>✔️ Timer will track your speed</li>
+                <li>✔️ See results at the end</li>
+            </ul>
+            <button id="start-btn" class="start-btn">Start Quiz</button>
+        </div>
+    </div>
+
+    <div class="quiz-container" id="quiz-container" style="display: none;">
+        <h1>Quiz Platform</h1>
+        <div class="quiz-header">
+            <div class="quiz-progress">
+                <span id="current-question">1</span> of <span id="total-questions">10</span>
+            </div>
+            <div class="quiz-timer">
+                Time: <span id="time">00:00</span>
+            </div>
+        </div>
+        
+        <div class="quiz-body">
+            <div id="question-container">
+                <h2 id="question">Question goes here</h2>
+                <div id="options-container" class="options-container">
+                    <!-- Options will be inserted here by JavaScript -->
+                </div>
+            </div>
+        </div>
+        
+        <div class="quiz-footer">
+            <button id="prev-btn" class="nav-btn">Previous</button>
+            <button id="next-btn" class="nav-btn">Next</button>
+            <button id="submit-btn" class="submit-btn">Submit Quiz</button>
+        </div>
+    </div>
+
+    <!-- Result Modal -->
+    <div id="result-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2>Quiz Results</h2>
+            <div id="result-content"></div>
+            <button id="restart-btn" class="restart-btn">Restart Quiz</button>
+        </div>
+    </div>
+
+    <script src="questions.js"></script>
+    <script src="quiz-script.js"></script>
+</body>
+</html>

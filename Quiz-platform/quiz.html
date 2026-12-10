@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MAGIC QUIZ — QuizMaster</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="quiz-style.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div class="brand">MAGIC <span>QUIZ</span></div>
+      <div class="user-pill">
+        <span id="user-greeting">Player</span>
+        <span id="best-score-badge" class="pill">Best: 0 pts</span>
+        <button id="logout-btn" class="btn btn-secondary" type="button">Logout</button>
+      </div>
+    </header>
+
+    <section id="quiz-intro" class="intro-card">
+      <h2>Ready to Play?</h2>
+      <p>Pick a category or enable Adaptive Mode. Use 2x Confidence Bets and Lifelines wisely.</p>
+      <div id="challenge-banner" class="challenge-banner hidden"></div>
+
+      <div class="setup-grid">
+        <div class="setup-box">
+          <label for="category-select">Category</label>
+          <select id="category-select">
+            <option value="All">All Categories</option>
+            <option value="Web Dev">Web Dev</option>
+            <option value="JavaScript">JavaScript</option>
+            <option value="Computer Science">Computer Science</option>
+            <option value="General Tech">General Tech</option>
+          </select>
+        </div>
+        <div class="setup-box">
+          <label for="mode-select">Engine Mode</label>
+          <select id="mode-select">
+            <option value="adaptive">Adaptive Difficulty (Smart)</option>
+            <option value="standard">Standard Order</option>
+          </select>
+        </div>
+      </div>
+
+      <button id="start-quiz-btn" class="btn btn-primary" type="button">Start Quiz</button>
+    </section>
+
+    <section id="quiz-container" class="hidden">
+      <div class="hud">
+        <div class="hud-group">
+          <span class="pill">Question <span id="current-question">1</span> / <span id="total-questions">0</span></span>
+          <span id="streak-pill" class="pill streak">Streak: 0</span>
+          <span id="score-pill" class="pill">Score: 0 pts</span>
+        </div>
+        <span id="timer-pill" class="pill" aria-live="polite">00:00</span>
+      </div>
+
+      <div class="progress-track">
+        <div id="progress-fill" class="progress-fill"></div>
+      </div>
+
+      <div class="question-meta">
+        <span id="question-category">Category</span>
+        <span id="question-difficulty" class="diff-badge diff-easy">Easy</span>
+      </div>
+
+      <h3 id="question-text">Question text</h3>
+      <div id="options-list" class="options-list"></div>
+
+      <div class="tactical-bar">
+        <div class="hud-group">
+          <button id="lifeline-5050" class="btn btn-secondary" type="button">50/50 (1)</button>
+          <button id="lifeline-freeze" class="btn btn-secondary" type="button">Time Freeze (1)</button>
+        </div>
+        <button id="confidence-btn" class="btn btn-warning" type="button">Bet: 1x Safe</button>
+      </div>
+
+      <div class="nav-bar">
+        <button id="prev-btn" class="btn btn-secondary" type="button">Previous</button>
+        <div class="hud-group">
+          <button id="next-btn" class="btn btn-primary" type="button">Next</button>
+          <button id="submit-btn" class="btn btn-success hidden" type="button">Submit Quiz</button>
+        </div>
+      </div>
+
+      <p class="keyboard-hint">Shortcuts: Keys 1–4 select option • B toggles 2x Bet • Enter advances</p>
+    </section>
+  </main>
+
+  <div id="result-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="result-title">
+    <div class="modal-card">
+      <h2 id="result-title">Quiz Complete!</h2>
+      <p id="result-feedback" style="color: var(--text-muted); margin-top: 4px;"></p>
+
+      <div class="stats-grid">
+        <div class="stat-tile"><div id="final-score" class="val">0</div><div class="lbl">Total Points</div></div>
+        <div class="stat-tile"><div id="final-accuracy" class="val">0%</div><div class="lbl">Accuracy</div></div>
+        <div class="stat-tile"><div id="final-time" class="val">00:00</div><div class="lbl">Time</div></div>
+        <div class="stat-tile"><div id="final-streak" class="val">0</div><div class="lbl">Best Streak</div></div>
+      </div>
+
+      <h4 style="margin-bottom: 8px;">Answer Review & Explanations</h4>
+      <div id="review-list" class="review-list"></div>
+
+      <div class="modal-actions">
+        <button id="copy-challenge-btn" class="btn btn-secondary" type="button">Copy Challenge Link</button>
+        <button id="back-home-btn" class="btn btn-secondary" type="button">Back to Dashboard</button>
+        <button id="restart-btn" class="btn btn-primary" type="button">Play Again</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="auth.js"></script>
+  <script src="questions.js"></script>
+  <script src="quiz-script.js"></script>
+</body>
+</html>

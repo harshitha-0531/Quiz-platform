@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QuizMaster — Login</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="auth-style.css" />
+</head>
+<body>
+  <main class="auth-card">
+    <div class="auth-header">
+      <span class="auth-badge">MAGIC QUIZ</span>
+      <h1>Welcome to QuizMaster</h1>
+      <p>Sign in to test your skills, earn streaks, and challenge friends.</p>
+    </div>
+
+    <form id="login-form">
+      <div class="form-group">
+        <label for="login-username">Username or Email</label>
+        <input type="text" id="login-username" placeholder="Enter username or email" required />
+      </div>
+      <div class="form-group">
+        <label for="login-password">Password</label>
+        <input type="password" id="login-password" placeholder="Enter password" required />
+      </div>
+      <button type="submit" class="btn btn-primary auth-submit">Sign In</button>
+      <div id="auth-message" class="auth-message" role="alert"></div>
+    </form>
+
+    <div class="demo-box">
+      Demo account: <strong>admin</strong> / <strong>admin123</strong>
+    </div>
+
+    <p class="auth-footer">
+      New here? <a href="register.html">Create an account</a>
+    </p>
+  </main>
+
+  <script src="auth.js"></script>
+</body>
+</html>
